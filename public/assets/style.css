@@ -1,0 +1,51 @@
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .login-card {
+    background: #ffffff;
+    max-width: 400px;
+    width: 100%;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+  }
+  
+  .login-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .login-card h1 {
+    font-size: 1.5rem;
+    color: #333;
+  }
+  
+  .login-card .form-label {
+    font-weight: 600;
+    color: #444;
+  }
+  
+  .login-card .form-control {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    transition: border-color 0.2s ease;
+  }
+  
+  .login-card .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 6px rgba(102, 126, 234, 0.5);
+  }
+  
+  .login-card .btn-primary {
+    border-radius: 10px;
+    font-weight: 600;
+    background: #667eea;
+    border: none;
+    transition: background 0.3s ease;
+  }
+  
+  .login-card .btn-primary:hover {
+    background: #5563c1;
+  }
+  
