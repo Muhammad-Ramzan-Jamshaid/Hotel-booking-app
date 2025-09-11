@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RJ Login Form</title>
+  <title>RJ Registration Form</title>
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -21,7 +21,7 @@
         @csrf
         <div class="mb-3">
           <label for="Name" class="form-label">Name</label>
-          <input type="email" name="name" class="form-control" placeholder="Your Full Name" required>
+          <input type="text" name="name" class="form-control" placeholder="Your Full Name" required>
         </div>
         <div class="mb-3">
           <label for="Email" class="form-label">Email</label>
@@ -33,13 +33,15 @@
         </div>
         <div class="mb-3">
           <label for="Phone Number" class="form-label">Phone Number</label>
-          <input type="text" name="Phone Number" class="form-control" placeholder="Phone Number" required>
+          <input type="text" name="PhoneNumber" class="form-control" placeholder="Phone Number" required>
         </div>
         <div class="mb-3">
           <label for="Address" class="form-label">Address</label>
-          <input type="text" name="Address" class="form-control" placeholder="Address" required>
+          <input type="text" name="address" class="form-control" placeholder="Address" required>
         </div>
-        <input type="submit" value="Register" class="btn btn-primary px-4">
+        <div class="mt-3">
+                                        <a href="{{ route('passengers.index') }}"> <input type="submit" value="Register" class="btn btn-primary"></a>
+                                    </div>
       </form>
     </div>
   </div>

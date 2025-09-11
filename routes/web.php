@@ -2,7 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\PassengerController;
+use App\Http\Controllers\MainController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -13,10 +14,14 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+Route::get('/', [MainController::class, 'index']);
 
-Route::get('/', function () {
-    return view('includes.main');
-});
+Route::resource('passengers', PassengerController::class );
+
+Route::get('/passengers/soft/deleted', [PassengerController::class, 'deleted'])->name('passengers.deleted');
+Route::patch('/passengers/restored/{id}', [PassengerController::class ,'restore'])->name('passengers.restored');
+Route::delete('/passengers/force-delete/{id}', [PassengerController::class ,'forceDelete'])->name('passengers.forceDelete');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -27,5 +32,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+
+
+
 
 require __DIR__.'/auth.php';
