@@ -19,7 +19,7 @@ Route::get('/', [MainController::class, 'index']);
 Route::resource('passengers', PassengerController::class );
 
 Route::get('/passengers/soft/deleted', [PassengerController::class, 'deleted'])->name('passengers.deleted');
-Route::patch('/passengers/restored/{id}', [PassengerController::class ,'restore'])->name('passengers.restored');
+Route::get('/passengers/restored/{id}', [PassengerController::class ,'restore'])->name('passengers.restored');
 Route::delete('/passengers/force-delete/{id}', [PassengerController::class ,'forceDelete'])->name('passengers.forceDelete');
 
 

@@ -22,6 +22,7 @@
                 <th>#</th>
                 <th>Name</th>
                 <th>Email</th>
+                <th>Address</th>
                 <th>Phone Number</th>
                 <th>Action</th>
             </tr>
@@ -32,11 +33,12 @@
                     <td>{{ $index + 1 }}</td>
                     <td>{{ $p->name }}</td>
                     <td>{{ $p->email }}</td>
+                    <td>{{ $p->Address }}</td>
                     <td>{{ $p->PhoneNumber }}</td>
                     <td>
                         <form action="{{ route('passengers.restored', $p->id) }}" method="POST" style="display:inline;">
                             @csrf
-                            @method('PATCH')
+                            @method('GET')
                             <button class="btn btn-success btn-sm">Restore</button>
                         </form>
 
